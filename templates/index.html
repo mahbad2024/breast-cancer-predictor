@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Breast Cancer Prediction</title>
+</head>
+<body>
+
+    <h2>Enter 30 Features</h2>
+
+    <textarea id="features" rows="10" cols="50"
+    placeholder="Enter 30 comma-separated values"></textarea><br><br>
+
+    <button onclick="predict()">Predict</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function predict() {
+            let values = document.getElementById("features").value.split(',').map(Number);
+
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({features: values})
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("result").innerText =
+                    "Prediction: " + data.prediction +
+                    " | Probability: " + JSON.stringify(data.probability);
+            });
+        }
+    </script>
+
+</body>
+</html>
